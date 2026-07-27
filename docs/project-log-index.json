@@ -1,0 +1,96 @@
+{
+  "slug": "diffusion-molecular-gen",
+  "project": "diffusion-molecular-gen",
+  "project_path": "/mnt/c/mnt/00-diffusion-molecular-gen",
+  "updated": "2026-07-23",
+  "decisions": [
+    {
+      "text": "Learn diffusion on a 2D toy DDPM before any molecular/EGNN code — the three equations are goal #1 and the conceptual spine; molecular complexity would hide them · revisit after the gut-check (noise magnitude at large vs small t) lands and the toy PNG is read → concept: diffusion-three-equations",
+      "concept": "diffusion-three-equations",
+      "id": "dec1"
+    },
+    {
+      "text": "Train the denoiser to predict noise ε, not clean x₀ — algebraically equivalent but empirically stabler, and the predicted noise is the score / cleanup direction · revisit only if a later flow-matching or x₀-prediction variant clearly wins on molecules → concept: noise-prediction-objective",
+      "concept": "noise-prediction-objective",
+      "id": "dec2"
+    },
+    {
+      "text": "Condition the denoiser on t (sin/cos embed); without it the net cannot know how hard to push and collapses to a blurry blob · revisit if a schedule-free / continuous-time parameterization makes explicit t redundant → concept: time-conditioning-denoiser",
+      "concept": "time-conditioning-denoiser",
+      "id": "dec3"
+    },
+    {
+      "text": "Teach hard equations as machines (name each piece’s job, push extremes, pin one picture) before writing model code — sticks better than password-style formula dumps · revisit when a topic is already familiar → concept: equations-as-machines",
+      "concept": "equations-as-machines",
+      "id": "dec4"
+    },
+    {
+      "text": "Centralize tunables in `00-config.py` and save plots under `results/` — project conventions for multi-file growth · revisit if the repo stays single-script forever",
+      "concept": null,
+      "id": "dec5"
+    }
+  ],
+  "dead_ends": [],
+  "open_questions": [
+    {
+      "text": "Gut check: at large t (almost pure noise) vs small t (barely fogged), should ||ε_θ|| be big or small, and why? · next: answer after running the toy, then scaffold molecular repo",
+      "concept": null,
+      "id": "ope1"
+    },
+    {
+      "text": "What GPU model / VRAM is available? · next: sizes the EGNN / QM9 training budget for Phases 3–5",
+      "concept": null,
+      "id": "ope2"
+    },
+    {
+      "text": "Cut T from 200→15 trades quality for speed — is that the exact lever that later motivates flow matching here? · next: run the ablation, then decide when to introduce FM",
+      "concept": null,
+      "id": "ope3"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ᾱ_t (abar)",
+      "definition": "signal-survival dial in [1→0]; weights clean signal vs noise in the closed-form forward step (*project term* for the schedule product)",
+      "project_term": true,
+      "concept": null,
+      "id": "glo1"
+    },
+    {
+      "term": "Forward process",
+      "definition": "fixed, known corruption x₀→x_t; no learning",
+      "project_term": false,
+      "concept": null,
+      "id": "glo2"
+    },
+    {
+      "term": "Reverse / sampling",
+      "definition": "walk t from T→0, subtracting predicted noise (plus fresh noise except at t=0)",
+      "project_term": false,
+      "concept": null,
+      "id": "glo3"
+    },
+    {
+      "term": "ε_θ(x_t, t)",
+      "definition": "the denoiser: network that guesses the noise that was added",
+      "project_term": false,
+      "concept": null,
+      "id": "glo4"
+    },
+    {
+      "term": "DDPM",
+      "definition": "Denoising Diffusion Probabilistic Model; this toy is a minimal DDPM on 2D points",
+      "project_term": false,
+      "concept": null,
+      "id": "glo5"
+    },
+    {
+      "term": "EGNN",
+      "definition": "Equivariant Graph Neural Network; planned molecular denoiser so rotated molecules get rotated noise predictions",
+      "project_term": false,
+      "concept": null,
+      "id": "glo6"
+    }
+  ],
+  "ledger_index": "concepts/ledger-index.json"
+}

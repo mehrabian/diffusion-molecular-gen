@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Envs / secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Data / models / large artifacts (keep small demos only)
+data/raw/
+data/processed/
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.h5
+*.onnx
+*.npz
+*.npy
+*.parquet
+*.feather
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+wandb/
+mlruns/
+runs/
+lightning_logs/

@@ -1,0 +1,26 @@
+{
+  "COV-R": {
+    "mean": 0.8036690325227326,
+    "median": 0.8580327999363109
+  },
+  "MAT-R": {
+    "mean": 0.31423416689752753,
+    "median": 0.25897126990523744
+  },
+  "COV-P": {
+    "mean": 0.9373260503874302,
+    "median": 1.0
+  },
+  "MAT-P": {
+    "mean": 0.16384665821015715,
+    "median": 0.13431966037068604
+  },
+  "_meta": {
+    "n_molecules_scored": 200,
+    "n_skipped": 0,
+    "delta": 0.5,
+    "gen_multiplier": 2,
+    "optimize_mmff": true,
+    "seed": 42
+  }
+}

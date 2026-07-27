@@ -1,0 +1,165 @@
+{
+  "_meta": {
+    "title": "Concept Ledger — master index",
+    "purpose": "Structured source of truth across all projects. The concept-ledger workflow appends/updates a record here whenever it writes or deepens a concept .md file. The dashboard (ledger-dashboard.html) reads this file.",
+    "updated": "2026-07-09"
+  },
+  "_schema": {
+    "concept": {
+      "id": "kebab-case, matches the .md filename stem after 'concepts--'",
+      "title": "human title",
+      "gist": "one-sentence transferable idea (no project data)",
+      "cue": "a self-test question whose answer IS the concept (testing effect) — capture from a real checkpoint question, don't force it",
+      "trap": "the tempting wrong version of the idea, one line — learning the boundary is learning the concept",
+      "trigger": "the situational cue that should make this concept fire — 'you'll need this when you notice…'",
+      "tags": "theme tags you assign, e.g. calibration | retrieval | evaluation | ensembles | uncertainty | diagnostics | grounding | bias | context | architecture | prompting",
+      "project": "where it was first seen",
+      "stage": "project stage/experiment it came from",
+      "date": "YYYY-MM-DD first logged",
+      "depth": "1..3 (matches the meter)",
+      "file": "concepts--<slug>.md filename only",
+      "project_path": "path to project root containing docs/concepts/",
+      "relations": "array of {type, target, note}. types: generalizes | special-case-of | sibling | explains | explained-by | leads-to | follows | supports | supported-by | relates | contradicts | supersedes | superseded-by | duplicate-of"
+    },
+    "note": "cue/trap/trigger are optional; add them only when they arise naturally in conversation. A concept with just gist + picture is fine."
+  },
+  "tags": [
+    "calibration",
+    "retrieval",
+    "evaluation",
+    "ensembles",
+    "uncertainty",
+    "diagnostics",
+    "grounding",
+    "bias",
+    "context",
+    "architecture",
+    "prompting"
+  ],
+  "concepts": [
+    {
+      "id": "diffusion-three-equations",
+      "title": "Diffusion three equations",
+      "gist": "A diffusion model is only three moves — fixed forward noising, train by guessing the noise, generate by running that guesser from pure noise back to data.",
+      "tags": [
+        "generative",
+        "diffusion",
+        "fundamentals"
+      ],
+      "depth": 2,
+      "file": "concepts--diffusion-three-equations.md",
+      "relations": [
+        {
+          "type": "special-case-of",
+          "target": "noise-prediction-objective",
+          "note": ""
+        },
+        {
+          "type": "supports",
+          "target": "time-conditioning-denoiser",
+          "note": ""
+        },
+        {
+          "type": "explained-by",
+          "target": "equations-as-machines",
+          "note": ""
+        }
+      ],
+      "cue": "“What’s actually being learned in a diffusion model?”",
+      "trap": "Thinking the network must perfectly recover the original — it estimates the most plausible cleaner state; that estimate-gap is why it is generative.",
+      "trigger": "Starting any generative project that cites diffusion / DDPM / score-based models.",
+      "project_path": "/mnt/c/mnt/00-diffusion-molecular-gen",
+      "project": "diffusion-molecular-gen",
+      "stage": "toy DDPM / diffusion spine",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "noise-prediction-objective",
+      "title": "Noise prediction objective",
+      "gist": "Train the denoiser to predict the noise that was added, not the clean sample — same algebra, stabler training, and the guess is the cleanup direction (the score).",
+      "tags": [
+        "generative",
+        "diffusion",
+        "training"
+      ],
+      "depth": 2,
+      "file": "concepts--noise-prediction-objective.md",
+      "relations": [
+        {
+          "type": "generalizes",
+          "target": "diffusion-three-equations",
+          "note": ""
+        },
+        {
+          "type": "relates",
+          "target": "time-conditioning-denoiser",
+          "note": ""
+        }
+      ],
+      "cue": "Choosing the regression target for a denoiser (ε vs x₀ vs v).",
+      "trap": "Assuming x₀-prediction is “more direct therefore better” — directness ≠ training stability.",
+      "trigger": "Implementing or abating a diffusion / score-matching training loop.",
+      "project_path": "/mnt/c/mnt/00-diffusion-molecular-gen",
+      "project": "diffusion-molecular-gen",
+      "stage": "toy DDPM / diffusion spine",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "time-conditioning-denoiser",
+      "title": "Time conditioning denoiser",
+      "gist": "The denoiser must see the noise level t — without it, light fog and near-static look like the same input regime and the right cleanup strength is unknowable.",
+      "tags": [
+        "generative",
+        "diffusion",
+        "ablation"
+      ],
+      "depth": 2,
+      "file": "concepts--time-conditioning-denoiser.md",
+      "relations": [
+        {
+          "type": "supports",
+          "target": "diffusion-three-equations",
+          "note": ""
+        },
+        {
+          "type": "relates",
+          "target": "noise-prediction-objective",
+          "note": ""
+        }
+      ],
+      "cue": "Ablating inputs to ε_θ — what happens if you drop t?",
+      "trap": "Treating t as a decorative timestamp instead of the force-scale for the residual.",
+      "trigger": "Debugging a blurry / collapsed generative sample, or designing the conditioner for a denoiser.",
+      "project_path": "/mnt/c/mnt/00-diffusion-molecular-gen",
+      "project": "diffusion-molecular-gen",
+      "stage": "toy DDPM / diffusion spine",
+      "date": "2026-07-23"
+    },
+    {
+      "id": "equations-as-machines",
+      "title": "Equations as machines",
+      "gist": "Make unfamiliar equations stick by treating each symbol as a machine part with one job, torturing the formula at extremes, and pinning one picture — then run a tiny script so the math is something you watch.",
+      "tags": [
+        "pedagogy",
+        "learning",
+        "fundamentals"
+      ],
+      "depth": 2,
+      "file": "concepts--equations-as-machines.md",
+      "relations": [
+        {
+          "type": "explains",
+          "target": "diffusion-three-equations",
+          "note": ""
+        }
+      ],
+      "cue": "About to dump a wall of LaTeX on a learner (or yourself) for a new method.",
+      "trap": "Skipping the extremes test — if you can’t say what happens at the boundaries, you don’t own the equation yet.",
+      "trigger": "First contact with a load-bearing formula in a new domain (diffusion, attention, ODE solvers, …).",
+      "project_path": "/mnt/c/mnt/00-diffusion-molecular-gen",
+      "project": "diffusion-molecular-gen",
+      "stage": "toy DDPM / diffusion spine",
+      "date": "2026-07-23"
+    }
+  ]
+}

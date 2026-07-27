@@ -1,0 +1,16 @@
+Loaded test: 200 molecules from /mnt/c/mnt/00-diffusion-molecular-gen/data/GEOM/QM9/GEOM-QM9_Test_Actual_compat.pkl
+MMFF energy:   0%|          | 0/50 [00:00<?, ?it/s]MMFF energy:  52%|█████▏    | 26/50 [00:00<00:00, 254.56it/s]MMFF energy: 100%|██████████| 50/50 [00:00<00:00, 264.07it/s]
+Saved /mnt/c/mnt/00-diffusion-molecular-gen/results/energy_gap.png
+{
+  "n_molecules": 50,
+  "generated": {
+    "n": 250,
+    "mean": 206.37902962042634,
+    "median": 162.30027331549348
+  },
+  "reference": {
+    "n": 250,
+    "mean": 143.9922346247472,
+    "median": 143.29786772457405
+  }
+}
